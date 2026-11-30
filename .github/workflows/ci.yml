@@ -9,6 +9,9 @@ jobs:
     steps:
       - name: Print welcome message
         run: echo "Registration system workflow started"
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -26,3 +29,5 @@ jobs:
 
       - name: Verify installed dependencies
         run: pip show flask pytest
+      - name: Run unit tests
+        run: python -m pytest test_validation.py -v
