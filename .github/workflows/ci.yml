@@ -10,9 +10,6 @@ jobs:
       - name: Print welcome message
         run: echo "Registration system workflow started"
 
-      - name: Checkout source code
-        uses: actions/checkout@v7
-
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
