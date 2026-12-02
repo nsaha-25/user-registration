@@ -1,8 +1,31 @@
 name: Registration System CI
 on: push
+
 jobs:
- registration:
-  runs-on: ubuntu-latest
-  steps:
-    - name: Print welcome message
-      run: echo "Registration system workflow started"
+  registration:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print welcome message
+        run: echo "Registration system workflow started"
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Check Python version
+        run: python --version
+
+      - name: Display project files
+        run: ls -la
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify installed dependencies
+        run: pip show flask pytest
+      - name: Run unit tests
+        run: python -m pytest test_validation.py -v
